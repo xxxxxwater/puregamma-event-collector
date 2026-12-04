@@ -48,8 +48,6 @@ services:
       - ./data:/data
     secrets:
       - telegram_bot_token
-      - smtp_password
-      - email_recipients
     environment:
       TZ: UTC
       PYTHONUNBUFFERED: '1'
@@ -63,8 +61,8 @@ services:
       ALERTS_ENABLED: 'true'
       ALERTS_MAX_PER_DAY: '8'
       QUIET_HOURS: '0-8'
-      # E-mail channel (HTML brief). Stays off until SMTP is configured; password lives in secrets/smtp_password.
-      EMAIL_ENABLED: 'false'
+      # compose.email.yaml mounts the optional mail files; market/README.md documents setup.
+      EMAIL_ENABLED: '${EMAIL_ENABLED:-false}'
       # Once per recipient per local day at their local_time (default 08:30); list in secrets/email_recipients.json.
       EMAIL_TIME: '08:30'
       EMAIL_DEFAULT_LOCALE: 'zh'
@@ -94,10 +92,5 @@ services:
         max-size: '5m'
         max-file: '3'
     networks: [events]
-secrets:
-  smtp_password:
-    file: ./secrets/smtp_password
-  email_recipients:
-    file: ./secrets/email_recipients.json
 volumes:
   libretranslate_models: {}

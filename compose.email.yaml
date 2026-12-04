@@ -1,0 +1,11 @@
+services:
+  market-report:
+    secrets:
+      - smtp_password
+      - email_recipients
+
+secrets:
+  smtp_password:
+    file: ./secrets/smtp_password
+  email_recipients:
+    file: ./secrets/email_recipients.json

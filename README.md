@@ -39,7 +39,7 @@
 
 3. 请先在 BotFather `/revoke` **轮换曾粘贴进聊天的旧 Bot Token**；新的 Token 仅在服务器交互式输入，不写入仓库或压缩包。检查 `.env` 中 `TELEGRAM_CHAT_ID=<你的 chat_id>`。
 
-4. 安装/检查 Docker Engine + Compose 插件，运行：
+4. 安装/检查 Docker Engine + Compose 插件，运行以下命令。邮件默认关闭。已启用邮件的旧版部署须先按[邮件推送配置](market/README.md#邮件推送每日一封取代原来-puregamma-ai-的企业邮箱推送)在 `.env` 中选择邮件 Compose 文件，再重建容器。
 
    ```bash
    sh scripts/deploy.sh

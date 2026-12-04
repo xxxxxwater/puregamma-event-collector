@@ -276,7 +276,8 @@ def email_sender_from_env():
         with open(path, encoding="utf-8") as f:
             password = f.read().strip()
     if not host or (user and not password):
-        LOG.warning("e-mail disabled: SMTP_HOST and the SMTP password file are required")
+        LOG.warning("e-mail disabled: check SMTP_HOST and the SMTP password file; "
+                    "for Docker Compose, include compose.email.yaml in COMPOSE_FILE (see market/README.md)")
         return None
     sender = os.environ.get("EMAIL_FROM", "").strip() or f"PureGamma AI <{user}>"
     return email_channel.smtp_sender(host, int(os.environ.get("SMTP_PORT", "587")), user, password, sender,
